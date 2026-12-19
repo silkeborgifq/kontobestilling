@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestil ny konto – SIF Q</title>
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+  :root {
+    color-scheme: light;
+    --blaa: #1998D5;
+    --blaa-mork: #0F6E9E;
+    --blaa-lys: #EAF5FB;
+    --roed: #DF373D;
+    --roed-mork: #B8262C;
+    --tekst: #1a1a1a;
+    --graa: #5b5b5b;
+    --kant: #cfd6db;
+    --bg: #f5f7f8;
+    --fejl: #C0272D;
+    --ok: #1E7B4A;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--tekst);
+    background: var(--bg);
+  }
+
+  /* Top */
+  .topbar {
+    background: #fff;
+    border-bottom: 1px solid #e6e9eb;
+  }
+  .topbar-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .topbar img { width: 56px; height: 56px; display: block; }
+  .brand { line-height: 1.15; }
+  .brand strong {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+  }
+  .brand span { font-size: 14px; color: var(--graa); }
+
+  .hero {
+    background: var(--blaa);
+    color: #fff;
+  }
+  .hero-inner {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.1;
+    letter-spacing: .01em;
+  }
+  .hero p { margin: 0; font-size: 17px; max-width: 34em; }
+
+  main {
+    max-width: 720px;
+    margin: -44px auto 40px;
+    padding: 0 12px;
+  }
+  .kort {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 16px rgba(0,0,0,.08);
+    padding: 28px 24px 32px;
+  }
+  @media (min-width: 600px) {
+    .kort { padding: 36px 40px 40px; }
+  }
+
+  h2 {
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    margin: 32px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--roed);
+    display: inline-block;
+  }
+  h2:first-of-type { margin-top: 0; }
+
+  .felt { margin-bottom: 22px; }
+  .raekke { display: grid; gap: 0 18px; }
+  @media (min-width: 600px) {
+    .raekke.to { grid-template-columns: 1fr 1fr; }
+  }
+
+  label, legend {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 17px;
+  }
+  .hjaelp {
+    display: block;
+    font-size: 15px;
+    color: var(--graa);
+    margin-top: 6px;
+  }
+
+  input[type=text], input[type=email], input[type=tel], input[type=date] {
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 18px;
+    color: var(--tekst);
+    background: #fff;
+    border: 2px solid var(--kant);
+    border-radius: var(--radius);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input[type=date] { line-height: 1.2; }
+  input:focus {
+    outline: none;
+    border-color: var(--blaa);
+    box-shadow: 0 0 0 4px rgba(25,152,213,.22);
+  }
+  input[aria-invalid=true] { border-color: var(--fejl); }
+
+  .mailfelt {
+    display: flex;
+    align-items: stretch;
+  }
+  .mailfelt input {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    min-width: 0;
+  }
+  .mailfelt .domaene {
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    background: var(--blaa-lys);
+    border: 2px solid var(--kant);
+    border-left: 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--blaa-mork);
+    white-space: nowrap;
+  }
+  .forslag-knap {
+    margin-top: 8px;
+    background: none;
+    border: 0;
+    padding: 4px 0;
+    font: inherit;
+    font-size: 15px;
+    color: var(--blaa-mork);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  fieldset { border: 0; padding: 0; margin: 0 0 22px; min-width: 0; }
+  .valg { display: grid; gap: 10px; }
+  .valg.tre { grid-template-columns: 1fr; }
+  @media (min-width: 520px) {
+    .valg.tre { grid-template-columns: repeat(3, 1fr); }
+    .valg.to { grid-template-columns: 1fr 1fr; }
+  }
+  .valg label {
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin: 0;
+    padding: 14px 16px;
+    min-height: 56px;
+    border: 2px solid var(--kant);
+    border-radius: var(--radius);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 400;
+    transition: border-color .15s, background .15s;
+  }
+  .valg label:hover { border-color: var(--blaa); }
+  .valg input[type=radio] {
+    flex: none;
+    width: 22px; height: 22px;
+    margin: 2px 0 0;
+    accent-color: var(--blaa);
+  }
+  .valg label:has(input:checked) {
+    border-color: var(--blaa);
+    background: var(--blaa-lys);
+  }
+  .valg label:has(input:focus-visible) {
+    box-shadow: 0 0 0 4px rgba(25,152,213,.22);
+  }
+  .valg .titel { display: block; font-weight: 700; }
+  .valg .beskr { display: block; font-size: 15px; color: var(--graa); margin-top: 2px; }
+  .valg .licens {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blaa-mork);
+    background: #fff;
+    border: 1px solid #b9dcef;
+    border-radius: 999px;
+    padding: 1px 10px;
+  }
+  fieldset[aria-invalid=true] .valg label { border-color: var(--fejl); }
+
+  .fejltekst {
+    display: none;
+    color: var(--fejl);
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 6px;
+  }
+  .fejltekst.vis { display: block; }
+  .fejltekst::before { content: "⚠ "; }
+
+  .fejlboks {
+    display: none;
+    border: 2px solid var(--fejl);
+    background: #fdf1f1;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+  }
+  .fejlboks.vis { display: block; }
+  .fejlboks strong { display: block; margin-bottom: 4px; color: var(--fejl); }
+  .fejlboks ul { margin: 0; padding-left: 20px; }
+  .fejlboks a { color: var(--fejl); }
+
+  .opsummering {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 8px 0 24px;
+    font-size: 16px;
+  }
+  .opsummering dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
+  .opsummering dt { color: var(--graa); }
+  .opsummering dd { margin: 0; font-weight: 500; word-break: break-word; }
+
+  .send {
+    display: block;
+    width: 100%;
+    min-height: 60px;
+    padding: 14px 20px;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: #fff;
+    background: var(--roed);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background .15s, transform .05s;
+  }
+  .send:hover { background: var(--roed-mork); }
+  .send:active { transform: translateY(1px); }
+  .send:focus-visible { outline: 4px solid rgba(223,55,61,.35); outline-offset: 2px; }
+  .under-knap { text-align: center; font-size: 15px; color: var(--graa); margin: 10px 0 0; }
+
+
+  footer {
+    max-width: 720px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--graa);
+  }
+  footer a { color: var(--blaa-mork); }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  [hidden] { display: none !important; }
+  /* Kvittering / status */
+  .sekundaer {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 50px; padding: 10px 20px; font: inherit; font-size: 16px; font-weight: 700;
+    color: var(--blaa-mork); background: #fff; border: 2px solid var(--blaa);
+    border-radius: 999px; cursor: pointer; margin: 0 8px 10px 0; text-decoration: none;
+  }
+  .sekundaer:hover { background: var(--blaa-lys); }
+  .tilstand[hidden] { display: none; }
+  .ok-h2 { border-color: var(--ok); }
+  .send:disabled { background: #9aa3a8; cursor: default; }
+  .send.stor { max-width: 420px; margin: 20px 0 0; font-size: 17px; letter-spacing: .02em; }
+  h2[tabindex="-1"]:focus { outline: none; }
+  .brugerlinje {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px;
+    background: var(--blaa-lys); border-radius: var(--radius); padding: 10px 14px;
+    margin-bottom: 26px; font-size: 15px;
+  }
+  .brugerlinje .linkknap {
+    background: none; border: 0; padding: 6px 0; font: inherit; font-size: 15px;
+    color: var(--blaa-mork); text-decoration: underline; cursor: pointer; font-weight: 700;
+  }
+  .linkknap:focus-visible, .forslag-knap:focus-visible, .sekundaer:focus-visible { outline: 3px solid rgba(25,152,213,.5); outline-offset: 2px; }
+  .info {
+    border: 2px solid var(--blaa); background: var(--blaa-lys); border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 22px;
+  }
+  .sendfejl {
+    border: 2px solid var(--fejl); background: #fdf1f1; border-radius: var(--radius);
+    padding: 14px 18px; margin-bottom: 24px;
+  }
+  .sendfejl[hidden], .info[hidden] { display: none; }
+  .sendfejl strong { display: block; color: var(--fejl); margin-bottom: 4px; }
+  .sendfejl p { margin: 4px 0 10px; }
+  .teknisk { font-size: 13px; color: var(--graa); word-break: break-word; margin: 8px 0 0; }
+  .kopieret { color: var(--ok); font-weight: 700; font-size: 15px; margin-left: 4px; }
+  .opsaet code { background: var(--bg); padding: 1px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <img src="logo.png" alt="SIF Q logo" width="56" height="56">
+    <div class="brand">
+      <strong>Silkeborg IF Q</strong>
+      <span>Microsoft 365 · Kontobestilling</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Bestil ny konto</h1>
+    <p>Til en ny træner, frivillig eller medarbejder. Log ind med din SIF Q-konto, udfyld skemaet og tryk på knappen. Så sender skemaet bestillingen til IT.</p>
+  </div>
+</section>
+
+<main>
+  <div class="kort">
+
+    <section class="tilstand" id="tilstand-loading" aria-live="polite">
+      <p>Et øjeblik…</p>
+    </section>
+
+    <section class="tilstand opsaet" id="tilstand-setup" hidden>
+      <h2 tabindex="-1" data-fokus>Skemaet er ikke sat op endnu</h2>
+      <p>Denne besked er til den, der administrerer siden. Skemaet mangler sit <strong>Application (client) ID</strong> fra Microsoft Entra.</p>
+      <p>Åbn <code>index.html</code>, find blokken <code>CONFIG</code> øverst i scriptet og indsæt ID'et i <code>clientId</code>. Se README.md for hele vejledningen.</p>
+    </section>
+
+    <section class="tilstand" id="tilstand-fatal" hidden>
+      <h2 tabindex="-1" data-fokus>Noget gik galt</h2>
+      <p id="fatal-tekst"></p>
+    </section>
+
+    <section class="tilstand" id="tilstand-login" hidden>
+      <h2 tabindex="-1" data-fokus>Log ind</h2>
+      <p>For at bestille en konto skal du logge ind med din egen SIF Q-konto (den, der slutter på @sifq.dk).</p>
+      <p class="fejltekst vis" id="login-fejl" role="alert" hidden></p>
+      <button type="button" class="send stor" id="login-knap">Log ind med din SIF Q-konto</button>
+    </section>
+
+    <section class="tilstand" id="tilstand-form" hidden>
+      <div class="brugerlinje">
+        <span id="bruger-tekst"></span>
+        <button type="button" class="linkknap" id="log-ud">Log ud</button>
+      </div>
+      <form id="skema" novalidate>
+      <div class="info" id="info" role="status" tabindex="-1" hidden></div>
+      <div class="sendfejl" id="sendfejl" role="alert" tabindex="-1" hidden>
+        <strong id="sendfejl-titel">Bestillingen blev ikke sendt</strong>
+        <p id="sendfejl-tekst"></p>
+        <p class="teknisk" id="sendfejl-teknisk"></p>
+        <p style="margin-bottom:0"><button type="button" class="sekundaer" id="kopier-bestilling">Kopiér bestillingen</button><span class="kopieret" id="kopieret" hidden>Kopieret ✓</span></p>
+        <p class="teknisk">Du kan indsætte teksten i en mail til it@sifq.dk og sende den selv.</p>
+      </div>
+      <div class="fejlboks" id="fejlboks" role="alert" tabindex="-1">
+        <strong>Der mangler noget, før du kan sende</strong>
+        <ul id="fejlliste"></ul>
+      </div>
+
+      <h2>Personen</h2>
+
+      <div class="raekke to">
+        <div class="felt">
+          <label for="fornavn">Fornavn</label>
+          <input type="text" id="fornavn" name="fornavn" autocomplete="off" autocapitalize="words" aria-describedby="fornavn-hj fornavn-fejl">
+          <span class="hjaelp" id="fornavn-hj">Fx Anna. Har personen to fornavne, skriver du begge.</span>
+          <span class="fejltekst" id="fornavn-fejl">Skriv personens fornavn.</span>
+        </div>
+        <div class="felt">
+          <label for="efternavn">Efternavn</label>
+          <input type="text" id="efternavn" name="efternavn" autocomplete="off" autocapitalize="words" aria-describedby="efternavn-hj efternavn-fejl">
+          <span class="hjaelp" id="efternavn-hj">Fx Sørensen.</span>
+          <span class="fejltekst" id="efternavn-fejl">Skriv personens efternavn.</span>
+        </div>
+      </div>
+
+      <fieldset id="rolle-gruppe" aria-describedby="rolle-fejl">
+        <legend>Rolle</legend>
+        <div class="valg tre">
+          <label><input type="radio" id="rolle-traener" name="rolle" value="Træner"><span><span class="titel">Træner</span><span class="beskr">Træner eller holdleder</span></span></label>
+          <label><input type="radio" id="rolle-frivillig" name="rolle" value="Frivillig"><span><span class="titel">Frivillig</span><span class="beskr">Bestyrelse, udvalg og andre frivillige</span></span></label>
+          <label><input type="radio" id="rolle-ansat" name="rolle" value="Ansat"><span><span class="titel">Ansat</span><span class="beskr">Lønnet medarbejder</span></span></label>
+        </div>
+        <span class="fejltekst" id="rolle-fejl">Vælg en rolle.</span>
+      </fieldset>
+
+      <div class="felt">
+        <label for="startdato">Startdato</label>
+        <input type="date" id="startdato" name="startdato" aria-describedby="startdato-hj startdato-fejl">
+        <span class="hjaelp" id="startdato-hj">Den dag personen skal kunne logge ind. Står som udgangspunkt til i dag – ret den, hvis personen starter senere.</span>
+        <span class="fejltekst" id="startdato-fejl">Vælg en startdato.</span>
+      </div>
+
+      <h2>Kontakt</h2>
+
+      <div class="raekke to">
+        <div class="felt">
+          <label for="mobil">Mobilnummer</label>
+          <input type="tel" id="mobil" name="mobil" inputmode="numeric" autocomplete="off" placeholder="12 34 56 78" aria-describedby="mobil-hj mobil-fejl">
+          <span class="hjaelp" id="mobil-hj">8 cifre. Bruges til den kode, personen får ved login (to-trins-bekræftelse).</span>
+          <span class="fejltekst" id="mobil-fejl">Mobilnummeret skal være 8 cifre.</span>
+        </div>
+        <div class="felt">
+          <label for="privatmail">Privat mail</label>
+          <input type="email" id="privatmail" name="privatmail" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="navn@gmail.com" aria-describedby="privatmail-hj privatmail-fejl">
+          <span class="hjaelp" id="privatmail-hj">Personens egen mail. Her sender IT login-oplysningerne til.</span>
+          <span class="fejltekst" id="privatmail-fejl">Skriv en gyldig mailadresse, fx navn@gmail.com.</span>
+        </div>
+      </div>
+
+      <h2>Den nye konto</h2>
+
+      <div class="felt">
+        <label for="nymail">Ny SIF Q-mailadresse</label>
+        <div class="mailfelt">
+          <input type="text" id="nymail" name="nymail" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="fornavn.efternavn" aria-describedby="nymail-hj nymail-fejl">
+          <span class="domaene" aria-hidden="true">@sifq.dk</span>
+        </div>
+        <span class="hjaelp" id="nymail-hj">Laves automatisk ud fra navnet. Æ, ø og å bliver til ae, oe og aa. Du kan rette den, hvis det er nødvendigt.</span>
+        <button type="button" class="forslag-knap" id="nulstil-mail" hidden>Brug forslaget igen</button>
+        <span class="fejltekst" id="nymail-fejl">Mailadressen må kun indeholde a–z, tal, punktum og bindestreg.</span>
+      </div>
+
+      <fieldset id="licens-gruppe" aria-describedby="licens-fejl">
+        <legend>Hvilke programmer skal personen bruge?</legend>
+        <div class="valg to">
+          <label><input type="radio" id="licens-desktop" name="licens" value="desktop">
+            <span>
+              <span class="titel">Desktopprogrammer</span>
+              <span class="beskr">Word, Excel og Outlook installeret på computeren. Virker også online og på mobilen.</span>
+              <span class="licens">Business Standard</span>
+            </span>
+          </label>
+          <label><input type="radio" id="licens-online" name="licens" value="online">
+            <span>
+              <span class="titel">Kun online</span>
+              <span class="beskr">Word, Excel og Outlook i browseren og på mobilen. Nok for de fleste.</span>
+              <span class="licens">Business Basic</span>
+            </span>
+          </label>
+        </div>
+        <span class="fejltekst" id="licens-fejl">Vælg desktopprogrammer eller kun online.</span>
+      </fieldset>
+
+      <div class="opsummering" aria-live="polite">
+        <dl>
+          <dt>Navn</dt><dd id="o-navn">–</dd>
+          <dt>Ny mail</dt><dd id="o-mail">–</dd>
+          <dt>Licens</dt><dd id="o-licens">–</dd>
+        </dl>
+      </div>
+
+      <button type="submit" class="send" id="send-knap">Send bestilling</button>
+      <p class="under-knap">Bestillingen sendes som mail til it@sifq.dk</p>
+    </form>
+    </section>
+
+    <section class="tilstand" id="tilstand-succes" hidden aria-live="polite">
+      <h2 class="ok-h2" tabindex="-1" data-fokus>Bestillingen er sendt</h2>
+      <p>IT har modtaget bestillingen og opretter kontoen. Når den er klar, sender IT login-oplysningerne til personens private mail.</p>
+      <p>
+        <button type="button" class="sekundaer" id="ny-bestilling">Bestil en konto mere</button>
+        <button type="button" class="sekundaer" id="log-ud-2">Log ud</button>
+      </p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  Spørgsmål? Skriv til <a href="mailto:it@sifq.dk">it@sifq.dk</a>
+</footer>
+
+<script src="msal-browser.min.js"></script>
+<script>
+// =====================================================================
+//  OPSÆTNING – ret kun her (se README.md)
+// =====================================================================
+const CONFIG = {
+  clientId: "8b99459a-1495-485f-94fc-b491750be8ba", // Application (client) ID fra Entra: "SIF Q Kontobestilling"
+  tenantId: "6bc87dad-76fb-48df-92e4-6c99f053c104", // SIF Q (sifq.onmicrosoft.com)
+  modtager: "it@sifq.dk"
+};
+// =====================================================================
+
+(function () {
+  "use strict";
+
+  var DOMAENE = "sifq.dk";
+  var LICENSER = {
+    desktop: { navn: "Microsoft 365 Business Standard", kort: "Business Standard (desktopprogrammer)" },
+    online:  { navn: "Microsoft 365 Business Basic",    kort: "Business Basic (kun online)" }
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("skema");
+  var f = {
+    fornavn: $("fornavn"), efternavn: $("efternavn"), startdato: $("startdato"),
+    mobil: $("mobil"), privatmail: $("privatmail"), nymail: $("nymail")
+  };
+  var mailRettetManuelt = false;
+
+  // ---------- Hjælpere ----------
+  function rens(s) { return (s || "").replace(/\s+/g, " ").trim(); }
+
+  function tilMaildel(s) {
+    s = rens(s).toLowerCase()
+      .replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa")
+      .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+    // Fjern accenter (é → e osv.)
+    if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return s
+      .replace(/[\s_]+/g, "-")        // mellemrum → bindestreg
+      .replace(/[^a-z0-9-]/g, "")     // kun tilladte tegn
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function foreslaaetMail() {
+    var a = tilMaildel(f.fornavn.value), b = tilMaildel(f.efternavn.value);
+    if (!a && !b) return "";
+    return [a, b].filter(Boolean).join(".");
+  }
+
+  function mobilCifre(v) {
+    var s = (v || "").replace(/[\s\-().]/g, "");
+    s = s.replace(/^(\+45|0045)/, "");
+    return s;
+  }
+  function formatMobil(c) { return c.replace(/(\d{2})(?=\d)/g, "$1 "); }
+
+  function gyldigMail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && !/\.\./.test(v);
+  }
+  function gyldigMaildel(v) {
+    return /^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/.test(v) && !/\.\./.test(v);
+  }
+
+  function radioVaerdi(navn) {
+    var r = form.querySelector('input[name="' + navn + '"]:checked');
+    return r ? r.value : "";
+  }
+
+  // ---------- Live-opdatering ----------
+  function opdaterForslag() {
+    if (!mailRettetManuelt) f.nymail.value = foreslaaetMail();
+    $("nulstil-mail").hidden = !mailRettetManuelt || f.nymail.value === foreslaaetMail();
+    opdaterOpsummering();
+  }
+
+  function opdaterOpsummering() {
+    var navn = rens(f.fornavn.value + " " + f.efternavn.value);
+    var mail = f.nymail.value.trim();
+    var lic = radioVaerdi("licens");
+    $("o-navn").textContent = navn || "–";
+    $("o-mail").textContent = mail ? mail + "@" + DOMAENE : "–";
+    $("o-licens").textContent = lic ? LICENSER[lic].kort : "–";
+  }
+
+  f.fornavn.addEventListener("input", opdaterForslag);
+  f.efternavn.addEventListener("input", opdaterForslag);
+  f.nymail.addEventListener("input", function () {
+    // Tillad kun små bogstaver, tal, punktum og bindestreg mens man skriver
+    var pos = f.nymail.selectionStart;
+    var ny = f.nymail.value.toLowerCase().replace(/@.*$/, "")
+      .replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa")
+      .replace(/\s/g, "-").replace(/[^a-z0-9.-]/g, "");
+    if (ny !== f.nymail.value) { f.nymail.value = ny; try { f.nymail.setSelectionRange(pos, pos); } catch (e) {} }
+    mailRettetManuelt = f.nymail.value !== "" && f.nymail.value !== foreslaaetMail();
+    if (f.nymail.value === "") mailRettetManuelt = false;
+    $("nulstil-mail").hidden = !mailRettetManuelt;
+    opdaterOpsummering();
+  });
+  f.nymail.addEventListener("blur", function () {
+    if (f.nymail.value.trim() === "") { mailRettetManuelt = false; opdaterForslag(); }
+  });
+  $("nulstil-mail").addEventListener("click", function () {
+    mailRettetManuelt = false; opdaterForslag(); f.nymail.focus();
+  });
+  f.mobil.addEventListener("blur", function () {
+    var c = mobilCifre(f.mobil.value);
+    if (/^\d{8}$/.test(c)) f.mobil.value = formatMobil(c);
+  });
+  form.querySelectorAll('input[name="licens"]').forEach(function (r) {
+    r.addEventListener("change", opdaterOpsummering);
+  });
+
+  // Ryd fejl, når man retter
+  Object.keys(f).forEach(function (k) {
+    f[k].addEventListener("input", function () { if (f[k].getAttribute("aria-invalid") === "true") valider(k); });
+    f[k].addEventListener("change", function () { if (f[k].getAttribute("aria-invalid") === "true") valider(k); });
+  });
+  ["rolle", "licens"].forEach(function (n) {
+    form.querySelectorAll('input[name="' + n + '"]').forEach(function (r) {
+      r.addEventListener("change", function () { saetFejl(n, false); });
+    });
+  });
+
+  // ---------- Validering ----------
+  var fejlNavne = {
+    fornavn: "Fornavn", efternavn: "Efternavn", rolle: "Rolle", startdato: "Startdato",
+    mobil: "Mobilnummer (8 cifre)", privatmail: "Privat mail (gyldig mailadresse)",
+    nymail: "Ny SIF Q-mailadresse", licens: "Desktopprogrammer eller kun online"
+  };
+
+  function saetFejl(navn, fejl) {
+    var el = navn === "rolle" ? $("rolle-gruppe") : navn === "licens" ? $("licens-gruppe") : f[navn];
+    el.setAttribute("aria-invalid", fejl ? "true" : "false");
+    $(navn + "-fejl").classList.toggle("vis", !!fejl);
+  }
+
+  function valider(navn) {
+    var ok;
+    switch (navn) {
+      case "fornavn":    ok = rens(f.fornavn.value).length > 0; break;
+      case "efternavn":  ok = rens(f.efternavn.value).length > 0; break;
+      case "startdato":  ok = /^\d{4}-\d{2}-\d{2}$/.test(f.startdato.value); break;
+      case "mobil":      ok = /^\d{8}$/.test(mobilCifre(f.mobil.value)); break;
+      case "privatmail": ok = gyldigMail(f.privatmail.value.trim()); break;
+      case "nymail":     ok = gyldigMaildel(f.nymail.value.trim()); break;
+      case "rolle":      ok = !!radioVaerdi("rolle"); break;
+      case "licens":     ok = !!radioVaerdi("licens"); break;
+    }
+    saetFejl(navn, !ok);
+    return ok;
+  }
+
+  // ---------- Dato ----------
+  var UGEDAGE = ["søndag", "mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag"];
+  var MAANEDER = ["januar", "februar", "marts", "april", "maj", "juni", "juli", "august", "september", "oktober", "november", "december"];
+
+  function iDag() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function datoTekst(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return (UGEDAGE[d.getDay()].charAt(0).toUpperCase() + UGEDAGE[d.getDay()].slice(1)) +
+      " den " + d.getDate() + ". " + MAANEDER[d.getMonth()] + " " + d.getFullYear();
+  }
+
+  // ---------- Bestillingens indhold ----------
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function hentVaerdier() {
+    var lic = radioVaerdi("licens");
+    return {
+      fornavn: rens(f.fornavn.value),
+      efternavn: rens(f.efternavn.value),
+      rolle: radioVaerdi("rolle"),
+      startdato: f.startdato.value,
+      mobil: formatMobil(mobilCifre(f.mobil.value)),
+      privatmail: f.privatmail.value.trim(),
+      nymail: f.nymail.value.trim() + "@" + DOMAENE,
+      licensKode: lic,
+      licens: lic ? LICENSER[lic].navn + (lic === "desktop" ? " (desktopprogrammer)" : " (kun online)") : ""
+    };
+  }
+
+  function bestiltAf() {
+    if (!konto) return "";
+    var navn = konto.name || konto.username || "";
+    return konto.username && navn !== konto.username ? navn + " (" + konto.username + ")" : navn;
+  }
+
+  function byg() {
+    var v = hentVaerdier();
+    var emne = "Ny konto: " + v.fornavn + " " + v.efternavn;
+    var raekker = [
+      ["Fornavn", v.fornavn], ["Efternavn", v.efternavn], ["Rolle", v.rolle],
+      ["Startdato", datoTekst(v.startdato)], ["Ny mailadresse", v.nymail], ["Licens", v.licens],
+      ["Mobilnummer (til MFA)", v.mobil], ["Privat mail", v.privatmail]
+    ];
+    var tr = raekker.map(function (r) {
+      return '<tr><td style="padding:6px 16px 6px 0;color:#5b5b5b;vertical-align:top;white-space:nowrap">' + esc(r[0]) +
+        '</td><td style="padding:6px 0;font-weight:bold">' + esc(r[1]) + '</td></tr>';
+    }).join("");
+    var html =
+      '<div style="font-family:Segoe UI,Arial,sans-serif;font-size:15px;color:#1a1a1a">' +
+      '<p>Hej IT – vil I oprette en ny konto i SIF Q\'s Microsoft 365 til denne person:</p>' +
+      '<table style="border-collapse:collapse;border-top:3px solid #DF373D;margin:8px 0 16px">' + tr + '</table>' +
+      '<p>Login-oplysninger sendes til den private mail.</p>' +
+      '<p style="color:#5b5b5b">Bestilt af: ' + esc(bestiltAf()) + '</p></div>';
+    var tekst = ["Til: " + CONFIG.modtager, "Emne: " + emne, "", "Hej IT", "",
+      "Vil I oprette en ny konto i SIF Q's Microsoft 365 til denne person:", ""]
+      .concat(raekker.map(function (r) { return r[0] + ": " + r[1]; }))
+      .concat(["", "Login-oplysninger sendes til den private mail.", "", "Bestilt af: " + bestiltAf()]).join("\n");
+    return { emne: emne, html: html, tekst: tekst };
+  }
+
+  // ---------- Tilstande ----------
+  var tilstande = ["loading", "setup", "login", "form", "succes", "fatal"];
+  function vis(navn, fokus) {
+    tilstande.forEach(function (t) { $("tilstand-" + t).hidden = t !== navn; });
+    if (fokus) {
+      var h = $("tilstand-" + navn).querySelector("[data-fokus]");
+      if (h) { h.focus(); }
+    }
+    window.scrollTo(0, 0);
+  }
+  function visInfo(tekst) {
+    var el = $("info");
+    if (!tekst) { el.hidden = true; el.textContent = ""; return; }
+    el.textContent = tekst; el.hidden = false;
+  }
+  function skjulSendfejl() { $("sendfejl").hidden = true; }
+
+  // ---------- Kladde (bevares gennem login-omdirigering) ----------
+  var KLADDE = "sifq-kladde", EFTER_SAMTYKKE = "sifq-efter-samtykke";
+  function gemKladde() {
+    try {
+      sessionStorage.setItem(KLADDE, JSON.stringify({
+        fornavn: f.fornavn.value, efternavn: f.efternavn.value, rolle: radioVaerdi("rolle"),
+        startdato: f.startdato.value, mobil: f.mobil.value, privatmail: f.privatmail.value,
+        nymail: f.nymail.value, rettet: mailRettetManuelt, licens: radioVaerdi("licens")
+      }));
+    } catch (e) {}
+  }
+  function gendanKladde() {
+    var k = null;
+    try { k = JSON.parse(sessionStorage.getItem(KLADDE) || "null"); sessionStorage.removeItem(KLADDE); } catch (e) {}
+    if (!k) return false;
+    f.fornavn.value = k.fornavn || ""; f.efternavn.value = k.efternavn || "";
+    f.startdato.value = k.startdato || iDag();
+    f.mobil.value = k.mobil || ""; f.privatmail.value = k.privatmail || "";
+    ["rolle", "licens"].forEach(function (n) {
+      var r = k[n] && form.querySelector('input[name="' + n + '"][value="' + k[n] + '"]');
+      if (r) r.checked = true;
+    });
+    mailRettetManuelt = !!k.rettet;
+    f.nymail.value = mailRettetManuelt ? (k.nymail || "") : foreslaaetMail();
+    $("nulstil-mail").hidden = !mailRettetManuelt || f.nymail.value === foreslaaetMail();
+    opdaterOpsummering();
+    return true;
+  }
+
+  // ---------- Formular: nulstil ----------
+  function nulstilSkema() {
+    form.reset();
+    f.startdato.value = iDag();
+    mailRettetManuelt = false;
+    Object.keys(fejlNavne).forEach(function (n) { saetFejl(n, false); });
+    $("fejlboks").classList.remove("vis");
+    skjulSendfejl(); visInfo("");
+    $("nulstil-mail").hidden = true;
+    opdaterOpsummering();
+  }
+
+  // ---------- Login (MSAL) ----------
+  var pca = null, konto = null, sender = false;
+  var SCOPES_LOGIN = ["User.Read", "Mail.Send"];
+  var SCOPES_MAIL = ["Mail.Send"];
+
+  function visBruger() {
+    $("bruger-tekst").textContent = "Logget ind som " + (konto.name || konto.username) +
+      (konto.name && konto.username ? " (" + konto.username + ")" : "");
+  }
+
+  function visLoginFejl(tekst) {
+    var el = $("login-fejl");
+    el.textContent = tekst || ""; el.hidden = !tekst;
+  }
+
+  async function start() {
+    if (!CONFIG.clientId) { vis("setup"); return; }
+    if (!window.msal || !window.msal.PublicClientApplication) {
+      $("fatal-tekst").textContent = "Login-biblioteket kunne ikke indlæses. Prøv at genindlæse siden. Hjælper det ikke, så kontakt IT.";
+      vis("fatal"); return;
+    }
+    try {
+      pca = new msal.PublicClientApplication({
+        auth: {
+          clientId: CONFIG.clientId,
+          authority: "https://login.microsoftonline.com/" + CONFIG.tenantId,
+          redirectUri: location.origin + location.pathname.replace(/index\.html$/, ""),
+          postLogoutRedirectUri: location.origin + location.pathname.replace(/index\.html$/, "")
+        },
+        cache: { cacheLocation: "sessionStorage" }
+      });
+      await pca.initialize();
+      var loginFejl = "";
+      var res = null;
+      try { res = await pca.handleRedirectPromise(); }
+      catch (e) {
+        loginFejl = "Login mislykkedes" + (e && e.errorCode ? " (" + e.errorCode + ")" : "") + ". Prøv igen.";
+      }
+      konto = (res && res.account) || (pca.getAllAccounts()[0]) || null;
+      if (konto) pca.setActiveAccount(konto);
+    } catch (e) {
+      $("fatal-tekst").textContent = "Kunne ikke starte login: " + ((e && (e.errorMessage || e.message)) || e);
+      vis("fatal"); return;
+    }
+
+    if (!konto) { visLoginFejl(loginFejl); vis("login", true); return; }
+
+    visBruger();
+    var gendannet = gendanKladde();
+    var samtykke = false;
+    try { samtykke = sessionStorage.getItem(EFTER_SAMTYKKE) === "1"; sessionStorage.removeItem(EFTER_SAMTYKKE); } catch (e) {}
+    if (samtykke) visInfo("Du er logget ind igen. Tryk på Send bestilling igen.");
+    else if (gendannet) visInfo("Dine oplysninger er gemt. Tryk på Send bestilling, når du er klar.");
+    vis("form", false);
+    if (samtykke || gendannet) $("info").focus(); else f.fornavn.focus();
+  }
+
+  $("login-knap").addEventListener("click", function () {
+    $("login-knap").disabled = true;
+    pca.loginRedirect({ scopes: SCOPES_LOGIN, prompt: "select_account" }).catch(function (e) {
+      $("login-knap").disabled = false;
+      visLoginFejl("Kunne ikke starte login" + (e && e.errorCode ? " (" + e.errorCode + ")" : "") + ". Prøv igen.");
+    });
+  });
+
+  function logUd() {
+    try { sessionStorage.removeItem(KLADDE); } catch (e) {}
+    var url = location.origin + location.pathname.replace(/index\.html$/, "");
+    pca.logoutRedirect({ account: konto, postLogoutRedirectUri: url });
+  }
+  $("log-ud").addEventListener("click", logUd);
+  $("log-ud-2").addEventListener("click", logUd);
+
+  // ---------- Afsendelse ----------
+  function kraeverLogin(e) {
+    var koder = ["interaction_required", "consent_required", "login_required"];
+    return (window.msal && msal.InteractionRequiredAuthError && e instanceof msal.InteractionRequiredAuthError) ||
+      (e && koder.indexOf(e.errorCode) !== -1);
+  }
+
+  var sidsteTekst = "";
+  function visSendfejl(titel, tekst, teknisk) {
+    $("sendfejl-titel").textContent = titel;
+    $("sendfejl-tekst").textContent = tekst;
+    $("sendfejl-teknisk").textContent = teknisk ? "Teknisk: " + teknisk : "";
+    $("sendfejl-teknisk").hidden = !teknisk;
+    $("sendfejl").hidden = false;
+    $("sendfejl").focus();
+    $("sendfejl").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  function settSender(b) {
+    sender = b;
+    var k = $("send-knap");
+    k.disabled = b;
+    k.textContent = b ? "Sender…" : "Send bestilling";
+  }
+
+  async function sendBestilling(m) {
+    var token;
+    try {
+      var t = await pca.acquireTokenSilent({ scopes: SCOPES_MAIL, account: konto });
+      token = t.accessToken;
+    } catch (e) {
+      if (kraeverLogin(e)) {
+        gemKladde();
+        try { sessionStorage.setItem(EFTER_SAMTYKKE, "1"); } catch (x) {}
+        await pca.acquireTokenRedirect({ scopes: SCOPES_MAIL, account: konto });
+        return "omdirigeret";
+      }
+      throw e;
+    }
+    var svar;
+    try {
+      svar = await fetch("https://graph.microsoft.com/v1.0/me/sendMail", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: {
+            subject: m.emne,
+            body: { contentType: "HTML", content: m.html },
+            toRecipients: [{ emailAddress: { address: CONFIG.modtager } }]
+          },
+          saveToSentItems: true
+        })
+      });
+    } catch (e) {
+      var n = new Error(e && e.message || "netværksfejl"); n.netvaerk = true; throw n;
+    }
+    if (svar.status === 202) return "sendt";
+    var detalje = "";
+    try { var j = await svar.json(); detalje = (j.error && (j.error.code + ": " + j.error.message)) || ""; } catch (e) {}
+    var fejl = new Error(detalje); fejl.status = svar.status; throw fejl;
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (sender) return;
+    var raekkefoelge = ["fornavn", "efternavn", "rolle", "startdato", "mobil", "privatmail", "nymail", "licens"];
+    var fejl = raekkefoelge.filter(function (n) { return !valider(n); });
+
+    var boks = $("fejlboks"), liste = $("fejlliste");
+    liste.innerHTML = "";
+    if (fejl.length) {
+      fejl.forEach(function (n) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = "#";
+        a.textContent = fejlNavne[n];
+        a.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          var maal = n === "rolle" || n === "licens" ? form.querySelector('input[name="' + n + '"]') : f[n];
+          maal.focus();
+          maal.scrollIntoView({ block: "center", behavior: "smooth" });
+        });
+        li.appendChild(a);
+        liste.appendChild(li);
+      });
+      boks.classList.add("vis");
+      boks.focus();
+      boks.scrollIntoView({ block: "start", behavior: "smooth" });
+      return;
+    }
+    boks.classList.remove("vis");
+    skjulSendfejl(); visInfo("");
+
+    var m = byg();
+    sidsteTekst = m.tekst;
+    settSender(true);
+    try {
+      var r = await sendBestilling(m);
+      if (r === "omdirigeret") return;
+      settSender(false);
+      vis("succes", true);
+    } catch (err) {
+      settSender(false);
+      var status = err && err.status;
+      var teknisk = status ? "HTTP " + status + (err.message ? " – " + err.message : "") : ((err && (err.errorCode || err.name)) || "") + (err && (err.errorMessage || err.message) ? " " + (err.errorMessage || err.message) : "");
+      teknisk = teknisk.trim();
+      if (err && err.netvaerk) {
+        visSendfejl("Bestillingen blev ikke sendt", "Ingen forbindelse til internettet eller til Microsoft. Tjek din forbindelse og prøv igen.", teknisk);
+      } else if (status === 401) {
+        visSendfejl("Bestillingen blev ikke sendt", "Dit login er udløbet. Tryk på Log ud, log ind igen, og send bestillingen igen.", teknisk);
+      } else if (status === 403) {
+        visSendfejl("Bestillingen blev ikke sendt", "Din konto har ikke lov til at sende mail fra skemaet. Kontakt IT.", teknisk);
+      } else {
+        visSendfejl("Bestillingen blev ikke sendt", "Der skete en fejl, og bestillingen er ikke sendt. Prøv igen om lidt. Virker det stadig ikke, så tryk på Kopiér bestillingen og send teksten som en almindelig mail til " + CONFIG.modtager + ".", teknisk);
+      }
+    }
+  });
+
+  // ---------- Kopiér ----------
+  $("kopier-bestilling").addEventListener("click", function () {
+    var tekst = sidsteTekst || byg().tekst;
+    function ok() { $("kopieret").hidden = false; setTimeout(function () { $("kopieret").hidden = true; }, 2500); }
+    function reserve() {
+      var ta = document.createElement("textarea");
+      ta.value = tekst; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { if (document.execCommand("copy")) ok(); } catch (e) {}
+      ta.remove();
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(tekst).then(ok, reserve);
+    else reserve();
+  });
+
+  $("ny-bestilling").addEventListener("click", function () {
+    nulstilSkema();
+    vis("form", false);
+    f.fornavn.focus();
+  });
+
+  // ---------- Start ----------
+  f.startdato.value = iDag();
+  opdaterOpsummering();
+  start();
+})();
+</script>
+</body>
+</html>
