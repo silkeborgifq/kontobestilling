@@ -6,7 +6,7 @@ En lille hjemmeside, hvor frivillige i Silkeborg IF Q kan bestille en ny brugerk
 
 1. Den frivillige åbner siden og logger ind med sin egen SIF Q-konto.
 2. Vedkommende udfylder skemaet (navn, rolle, startdato, mobilnummer, privat mail, ny mailadresse og licens).
-3. Når der trykkes på **Send bestilling**, sender siden en mail til **it@sifq.dk** via Microsoft Graph. Mailen sendes fra den indloggede brugers egen postkasse og ligger i brugerens "Sendt post".
+3. Når der trykkes på **Send bestilling**, sender siden en mail til den delte postkasse **kontobestilling@sifq.dk** via Microsoft Graph. Et Power Automate-flow (ejet af marco@sifq.dk) sender bestillingen til godkendelse hos formand@sifq.dk. Godkendt: den sendes videre til it@sifq.dk. Afvist: bestilleren får svar med begrundelsen. I begge tilfælde slettes mailen fra kontobestilling@ bagefter. Mailen sendes fra den indloggede brugers egen postkasse og ligger i brugerens "Sendt post".
 
 Siden er ren HTML og JavaScript (ingen server, ingen database). Den bruger Microsofts login-bibliotek MSAL Browser **v4.30.0**, som ligger i mappen (`msal-browser.min.js`), så siden ikke henter noget fra internettet ud over Microsoft selv.
 

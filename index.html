@@ -355,7 +355,7 @@
 <section class="hero">
   <div class="hero-inner">
     <h1>Bestil ny konto</h1>
-    <p>Til en ny træner, frivillig eller medarbejder. Log ind med din SIF Q-konto, udfyld skemaet og tryk på knappen. Så sender skemaet bestillingen til IT.</p>
+    <p>Til en ny træner, frivillig eller medarbejder. Log ind med din SIF Q-konto, udfyld skemaet og tryk på knappen. Bestillingen går først til godkendelse hos formanden og derefter til IT.</p>
   </div>
 </section>
 
@@ -396,7 +396,7 @@
         <p id="sendfejl-tekst"></p>
         <p class="teknisk" id="sendfejl-teknisk"></p>
         <p style="margin-bottom:0"><button type="button" class="sekundaer" id="kopier-bestilling">Kopiér bestillingen</button><span class="kopieret" id="kopieret" hidden>Kopieret ✓</span></p>
-        <p class="teknisk">Du kan indsætte teksten i en mail til it@sifq.dk og sende den selv.</p>
+        <p class="teknisk">Du kan indsætte teksten i en mail til kontobestilling@sifq.dk og sende den selv.</p>
       </div>
       <div class="fejlboks" id="fejlboks" role="alert" tabindex="-1">
         <strong>Der mangler noget, før du kan sende</strong>
@@ -497,13 +497,13 @@
       </div>
 
       <button type="submit" class="send" id="send-knap">Send bestilling</button>
-      <p class="under-knap">Bestillingen sendes som mail til it@sifq.dk</p>
+      <p class="under-knap">Bestillingen sendes til godkendelse hos formanden, før den går videre til IT</p>
     </form>
     </section>
 
     <section class="tilstand" id="tilstand-succes" hidden aria-live="polite">
       <h2 class="ok-h2" tabindex="-1" data-fokus>Bestillingen er sendt</h2>
-      <p>IT har modtaget bestillingen og opretter kontoen. Når den er klar, sender IT login-oplysningerne til personens private mail.</p>
+      <p>Bestillingen er sendt til godkendelse hos formanden. Når den er godkendt, opretter IT kontoen og sender login-oplysningerne til personens private mail. Bliver den afvist, får du besked på mail.</p>
       <p>
         <button type="button" class="sekundaer" id="ny-bestilling">Bestil en konto mere</button>
         <button type="button" class="sekundaer" id="log-ud-2">Log ud</button>
@@ -525,7 +525,7 @@
 const CONFIG = {
   clientId: "8b99459a-1495-485f-94fc-b491750be8ba", // Application (client) ID fra Entra: "SIF Q Kontobestilling"
   tenantId: "6bc87dad-76fb-48df-92e4-6c99f053c104", // SIF Q (sifq.onmicrosoft.com)
-  modtager: "it@sifq.dk"
+  modtager: "kontobestilling@sifq.dk" // Delt postkasse; Power Automate sender til godkendelse hos formand@ og videre til it@
 };
 // =====================================================================
 
